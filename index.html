@@ -800,6 +800,40 @@
         transform: none !important;
       }
     }
+  
+    /* Mobile-first layout guard: keep the portfolio in phone layout below tablet width */
+    @media (max-width: 820px) {
+      html, body { width: 100%; min-width: 0; }
+      .container { width: min(100% - 32px, 680px); }
+      .nav-inner { flex-direction: column; align-items: stretch; gap: .65rem; }
+      nav { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .45rem .9rem; }
+      nav a { font-size: .78rem; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 2.5rem 0 2rem; }
+      .hero > * { min-width: 0; }
+      .hero-frame-wrap { width: min(78vw, 310px); margin: 0 auto; }
+      .skills-grid, .pow-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .contact-box { grid-template-columns: minmax(0, 1fr); }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .role-top { flex-wrap: wrap; gap: .45rem; }
+      .role-date { max-width: 100%; }
+      .card, article, section { min-width: 0; }
+      img { max-width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 28px); }
+      .nav-inner { padding: .7rem 0; }
+      nav { column-gap: .7rem; row-gap: .35rem; }
+      nav a { font-size: .72rem; }
+      .hero { padding-top: 2rem; }
+      .hero h1 { font-size: clamp(2rem, 10vw, 2.8rem); overflow-wrap: anywhere; }
+      .hero-frame-wrap { width: min(72vw, 270px); }
+      .tag-list { gap: .4rem; }
+      .contact-item { min-width: 0; overflow-wrap: anywhere; }
+      .hero::before { width: 92vw; height: 92vw; right: -24%; }
+      .hero-frame-wrap::before { width: 94%; }
+      .hero-frame-wrap::after { width: 106%; }
+    }
+
   </style>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
