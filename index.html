@@ -825,7 +825,28 @@
       .contact-box { padding: 1.1rem; }
       .pow-thumb img { height: auto; max-height: 310px; }
     }
-</style>
+
+    /* Explicit phone override for devices whose browser reports a desktop viewport. */
+    html.force-mobile-layout, html.force-mobile-layout body {
+      width: 100%; min-width: 0; max-width: 100%; overflow-x: clip;
+    }
+    html.force-mobile-layout .container { width: calc(100% - 32px); max-width: 680px; }
+    html.force-mobile-layout .nav-inner { flex-direction: column; align-items: stretch; gap: .65rem; padding: .75rem 0; }
+    html.force-mobile-layout nav { display: flex; width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: .4rem .8rem; }
+    html.force-mobile-layout .hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 2.25rem 0; }
+    html.force-mobile-layout .hero > * { min-width: 0; }
+    html.force-mobile-layout .hero-frame-wrap { width: min(72vw, 270px); margin-inline: auto; }
+    html.force-mobile-layout .skills-grid,
+    html.force-mobile-layout .pow-grid,
+    html.force-mobile-layout .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    html.force-mobile-layout .contact-box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 1.4rem; }
+    html.force-mobile-layout .role-top, html.force-mobile-layout .pow-header { flex-wrap: wrap; }
+    html.force-mobile-layout .role-date { max-width: 100%; }
+    html.force-mobile-layout .contact-item { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
+    html.force-mobile-layout .card, html.force-mobile-layout article, html.force-mobile-layout section { min-width: 0; }
+    html.force-mobile-layout img { max-width: 100%; }
+
+  </style>
   <script>
     // Detect phone and touch hardware independently of the browser's layout viewport.
     (function () {
