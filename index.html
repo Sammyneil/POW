@@ -718,17 +718,7 @@
       border-color: var(--accent);
       background: rgba(24,196,216,.12);
     }
-    @media (max-width: 820px) {
-      .hero::before {
-        width: 100vw;
-        height: 100vw;
-        right: -28%;
-        top: -8%;
-      }
-      .hero-frame-wrap::before { width: min(92%, 340px); }
-      .hero-frame-wrap::after { width: min(108%, 390px); }
-      .card:hover { transform: translateY(-4px); }
-    }
+    
     @media (prefers-reduced-motion: reduce) {
       .hero::before,
       .hero-frame-wrap::before,
@@ -780,17 +770,7 @@
       }
     }
 
-    @media (max-width: 820px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 3rem;
-      }
-      .contact-box {
-        grid-template-columns: 1fr;
-        text-align: center;
-        justify-items: center;
-      }
-    }
+    
 
     @media (prefers-reduced-motion: reduce) {
       .reveal, .polaroid-frame, .role-badge, .timeline::before {
@@ -803,100 +783,58 @@
   
     /* Touch-device fallback: some Android browsers expose a desktop-width layout viewport
        even with the viewport meta tag. Keep the content phone-sized in that case. */
-    @media (pointer: coarse) and (max-width: 1100px) {
-      .container { width: min(calc(100% - 28px), 420px); }
-      .nav-inner { flex-direction: column; align-items: stretch; gap: .65rem; }
-      nav { width: 100%; justify-content: flex-start; gap: .4rem .75rem; }
-      .hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 2rem 0; }
-      .hero-frame-wrap { width: min(72vw, 270px); margin-inline: auto; }
-      .skills-grid, .pow-grid, .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
-      .contact-box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-      .role-top { flex-wrap: wrap; gap: .45rem; }
-      .role-date { max-width: 100%; }
-    }
+    
 
     /* Mobile-first layout guard: keep the portfolio in phone layout below tablet width */
-    @media (max-width: 820px) {
-      html, body { width: 100%; min-width: 0; }
-      .container { width: min(100% - 32px, 680px); }
-      .nav-inner { flex-direction: column; align-items: stretch; gap: .65rem; }
-      nav { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .45rem .9rem; }
-      nav a { font-size: .78rem; }
-      .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 2.5rem 0 2rem; }
+    
+    
+
+    /* Touch-first fallback: do not gate phone layout on the layout viewport width.
+       Chrome can report a desktop-sized viewport while running on a phone. */
+
+    /* Unified responsive layout: one source of truth for phones and touch devices. */
+    @media (max-width: 900px), (any-pointer: coarse) {
+      html, body { width: 100%; min-width: 0; max-width: 100%; overflow-x: clip; }
+      .container { width: calc(100% - 32px); max-width: 680px; }
+      .nav-inner { flex-direction: column; align-items: stretch; gap: .65rem; padding: .75rem 0; }
+      nav { display: flex; width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: .4rem .8rem; }
+      nav a { font-size: .82rem; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 2.25rem 0; }
       .hero > * { min-width: 0; }
-      .hero-frame-wrap { width: min(78vw, 310px); margin: 0 auto; }
-      .skills-grid, .pow-grid { grid-template-columns: minmax(0, 1fr) !important; }
-      .contact-box { grid-template-columns: minmax(0, 1fr); }
-      .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero h1 { overflow-wrap: anywhere; }
+      .hero-frame-wrap { width: min(72vw, 270px); margin-inline: auto; }
+      .hero-frame-wrap::before { width: 94%; }
+      .hero-frame-wrap::after { width: 106%; }
+      .skills-grid, .pow-grid, .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .contact-box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 1.4rem; }
+      .timeline { min-width: 0; }
       .role-top { flex-wrap: wrap; gap: .45rem; }
       .role-date { max-width: 100%; }
-      .card, article, section { min-width: 0; }
+      .pow-header { flex-wrap: wrap; }
+      .contact-item { min-width: 0; flex-wrap: wrap; overflow-wrap: anywhere; }
+      .card, article, section, .timeline-item { min-width: 0; }
+      .hero-actions { flex-wrap: wrap; }
       img { max-width: 100%; }
     }
     @media (max-width: 480px) {
       .container { width: calc(100% - 28px); }
-      .nav-inner { padding: .7rem 0; }
-      nav { column-gap: .7rem; row-gap: .35rem; }
-      nav a { font-size: .72rem; }
-      .hero { padding-top: 2rem; }
-      .hero h1 { font-size: clamp(2rem, 10vw, 2.8rem); overflow-wrap: anywhere; }
-      .hero-frame-wrap { width: min(72vw, 270px); }
-      .tag-list { gap: .4rem; }
-      .contact-item { min-width: 0; overflow-wrap: anywhere; }
-      .hero::before { width: 92vw; height: 92vw; right: -24%; }
-      .hero-frame-wrap::before { width: 94%; }
-      .hero-frame-wrap::after { width: 106%; }
+      section { padding: 2.6rem 0; }
+      .hero { padding: 1.8rem 0; }
+      .hero h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
+      .polaroid-frame { max-width: 270px; }
+      .contact-box { padding: 1.1rem; }
+      .pow-thumb img { height: auto; max-height: 310px; }
     }
-
-    /* Touch-first fallback: do not gate phone layout on the layout viewport width.
-       Chrome can report a desktop-sized viewport while running on a phone. */
-    @media (any-pointer: coarse) {
-      html, body { min-width: 0; width: 100%; }
-      .container { width: min(calc(100% - 28px), 680px); }
-      .nav-inner { flex-direction: column; align-items: stretch; gap: .65rem; }
-      nav { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .4rem .75rem; }
-      .hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 2rem 0; }
-      .hero > *, .card, article, section { min-width: 0; }
-      .hero-frame-wrap { width: min(72vw, 270px); margin-inline: auto; }
-      .skills-grid, .pow-grid, .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
-      .contact-box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-      .role-top { flex-wrap: wrap; gap: .45rem; }
-      .role-date { max-width: 100%; }
-      img { max-width: 100%; }
-    }
-
-    /* Device-width fallback for mobile browsers with a desktop-sized layout viewport. */
-    .force-mobile-layout .container { width: min(calc(100% - 28px), 680px) !important; }
-    .force-mobile-layout .nav-inner { flex-direction: column; align-items: stretch; gap: .65rem; }
-    .force-mobile-layout nav { width: 100%; justify-content: flex-start; gap: .4rem .75rem; }
-    .force-mobile-layout .hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 2rem 0; }
-    .force-mobile-layout .hero-frame-wrap { width: min(72vw, 270px); margin-inline: auto; }
-    .force-mobile-layout .skills-grid,
-    .force-mobile-layout .pow-grid,
-    .force-mobile-layout .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
-    .force-mobile-layout .contact-box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-    .force-mobile-layout .role-top { flex-wrap: wrap; gap: .45rem; }
-    .force-mobile-layout .role-date { max-width: 100%; }
-    .force-mobile-layout .card,
-    .force-mobile-layout article,
-    .force-mobile-layout section { min-width: 0; }
-  </style>
+</style>
   <script>
-    // Use the mobile layout on phones even when a browser reports a desktop-width viewport.
+    // Detect phone and touch hardware independently of the browser's layout viewport.
     (function () {
-      var userAgent = navigator.userAgent || "";
-      var isPhone = /Android|iPhone|iPod|Mobile/i.test(userAgent);
-      var hasTouchPointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      var ua = navigator.userAgent || "";
       var screenWidth = window.screen && window.screen.width ? window.screen.width : 0;
-      var usePhoneLayout = isPhone || hasTouchPointer || (screenWidth > 0 && screenWidth <= 600);
-      if (usePhoneLayout) {
+      var coarsePointer = window.matchMedia && window.matchMedia("(any-pointer: coarse)").matches;
+      var phoneUA = /Android|iPhone|iPod|Mobile/i.test(ua);
+      if (phoneUA || coarsePointer || (screenWidth > 0 && screenWidth <= 820)) {
         document.documentElement.classList.add("force-mobile-layout");
-        var viewport = document.querySelector('meta[name="viewport"]');
-        // Desktop-site mode can retain a wide layout viewport. Pin it to the actual
-        // device screen width so the existing responsive layout uses phone dimensions.
-        if (viewport && screenWidth > 0) {
-          viewport.setAttribute("content", "width=" + Math.min(screenWidth, 600) + ", initial-scale=1.0, viewport-fit=cover");
-        }
       }
     })();
   </script>
