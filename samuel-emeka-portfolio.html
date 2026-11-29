@@ -801,6 +801,20 @@
       }
     }
   
+    /* Touch-device fallback: some Android browsers expose a desktop-width layout viewport
+       even with the viewport meta tag. Keep the content phone-sized in that case. */
+    @media (pointer: coarse) and (max-width: 1100px) {
+      .container { width: min(calc(100% - 28px), 420px); }
+      .nav-inner { flex-direction: column; align-items: stretch; gap: .65rem; }
+      nav { width: 100%; justify-content: flex-start; gap: .4rem .75rem; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 2rem 0; }
+      .hero-frame-wrap { width: min(72vw, 270px); margin-inline: auto; }
+      .skills-grid, .pow-grid, .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .contact-box { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+      .role-top { flex-wrap: wrap; gap: .45rem; }
+      .role-date { max-width: 100%; }
+    }
+
     /* Mobile-first layout guard: keep the portfolio in phone layout below tablet width */
     @media (max-width: 820px) {
       html, body { width: 100%; min-width: 0; }
