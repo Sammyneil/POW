@@ -865,12 +865,12 @@
     .force-mobile-layout section { min-width: 0; }
   </style>
   <script>
-    // Detect narrow physical devices even if the browser reports a desktop-sized layout viewport.
+    // Use the mobile layout on phones even when a browser reports a desktop-width viewport.
     (function () {
-      var narrowDevice = window.screen && window.screen.width <= 820;
-      var coarseNarrowDevice = window.matchMedia && window.matchMedia("(pointer: coarse)").matches &&
-        window.screen && window.screen.width <= 1100;
-      if (narrowDevice || coarseNarrowDevice) {
+      var userAgent = navigator.userAgent || "";
+      var isPhone = /Android|iPhone|iPod|Mobile/i.test(userAgent);
+      var hasTouchPointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      if (isPhone || hasTouchPointer) {
         document.documentElement.classList.add("force-mobile-layout");
         var viewport = document.querySelector('meta[name="viewport"]');
         if (viewport) viewport.setAttribute("content", "width=device-width, initial-scale=1.0");
